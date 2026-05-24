@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thị Trường Cà Phê Việt Nam</title>
+    <!-- Thư viện Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Chart.js cho biểu đồ -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#a37c68', // Màu chính
+                            600: '#7b5844',
+                            700: '#5c4132',
+                            800: '#412d22',
+                            900: '#291c15',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hiệu ứng fade-in khi scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Parallax effect đơn giản cho background */
+        .bg-parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdf8f6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a37c68;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7b5844;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-coffee-50 antialiased selection:bg-coffee-200 selection:text-coffee-900">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-serif text-2xl font-bold text-coffee-800 flex items-center gap-2">
+                        <i class="fa-solid fa-mug-hot text-coffee-600"></i>
+                        VietCafe Insights
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#tong-quan" class="text-coffee-800 hover:text-coffee-500 font-medium transition-colors">Tổng Quan</a>
+                    <a href="#xu-huong" class="text-coffee-800 hover:text-coffee-500 font-medium transition-colors">Xu Hướng</a>
+                    <a href="#tiem-nang" class="text-coffee-800 hover:text-coffee-500 font-medium transition-colors">Tiềm Năng</a>
+                    <a href="#bao-cao" class="px-5 py-2 rounded-full bg-coffee-600 text-white hover:bg-coffee-700 transition-colors shadow-md">Tải Báo Cáo</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-coffee-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#tong-quan" class="block px-3 py-2 text-base font-medium text-coffee-800 hover:bg-coffee-50 rounded-md">Tổng Quan</a>
+                <a href="#xu-huong" class="block px-3 py-2 text-base font-medium text-coffee-800 hover:bg-coffee-50 rounded-md">Xu Hướng</a>
+                <a href="#tiem-nang" class="block px-3 py-2 text-base font-medium text-coffee-800 hover:bg-coffee-50 rounded-md">Tiềm Năng</a>
+                <a href="#bao-cao" class="block px-3 py-2 text-base font-medium text-coffee-600 font-bold hover:bg-coffee-50 rounded-md">Tải Báo Cáo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center bg-parallax" style="background-image: linear-gradient(rgba(41, 28, 21, 0.7), rgba(41, 28, 21, 0.6)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto fade-in">
+            <span class="block text-coffee-200 font-medium tracking-widest uppercase mb-3">Báo cáo chuyên sâu 2026</span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight">
+                Hương Vị Mới Của <br/><span class="text-coffee-300">Thị Trường Cà Phê Việt</span>
+            </h1>
+            <p class="text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Khám phá bức tranh toàn cảnh về thói quen tiêu dùng, sự trỗi dậy của cà phê đặc sản và cơ hội đầu tư tại một trong những thị trường F&B năng động nhất Đông Nam Á.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#tong-quan" class="px-8 py-4 rounded-full bg-white text-coffee-900 font-semibold hover:bg-coffee-100 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Khám Phá Ngay
+                </a>
+                <a href="#bao-cao" class="px-8 py-4 rounded-full border-2 border-white text-white font-semibold hover:bg-white/10 transition-all backdrop-blur-sm">
+                    <i class="fa-solid fa-download mr-2"></i>Tải Báo Cáo PDF
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#tong-quan" class="text-white/70 hover:text-white transition-colors">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="tong-quan" class="py-20 bg-white relative -mt-10 mx-4 md:mx-auto max-w-6xl rounded-2xl shadow-xl z-20">
+        <div class="px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl font-serif font-bold text-coffee-900 mb-4">Con Số Đáng Chú Ý</h2>
+                <div class="w-24 h-1 bg-coffee-400 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="text-center fade-in delay-100 p-6 rounded-xl hover:bg-coffee-50 transition-colors">
+                    <div class="w-16 h-16 bg-coffee-100 text-coffee-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-4xl font-bold text-coffee-800 mb-2">12%</h3>
+                    <p class="text-gray-600 font-medium">Tốc độ tăng trưởng</p>
+                    <p class="text-sm text-gray-500 mt-2">Dự kiến tăng trưởng kép hàng năm (CAGR) giai đoạn 2024-2028.</p>
+                </div>
+                
+                <div class="text-center fade-in delay-200 p-6 rounded-xl hover:bg-coffee-50 transition-colors">
+                    <div class="w-16 h-16 bg-coffee-100 text-coffee-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="text-4xl font-bold text-coffee-800 mb-2">2.5 Kg</h3>
+                    <p class="text-gray-600 font-medium">Tiêu thụ bình quân</p>
+                    <p class="text-sm text-gray-500 mt-2">Lượng cà phê tiêu thụ bình quân đầu người mỗi năm tại Việt Nam.</p>
+                </div>
+                
+                <div class="text-center fade-in delay-300 p-6 rounded-xl hover:bg-coffee-50 transition-colors">
+                    <div class="w-16 h-16 bg-coffee-100 text-coffee-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <h3 class="text-4xl font-bold text-coffee-800 mb-2">30,000+</h3>
+                    <p class="text-gray-600 font-medium">Cửa hàng cà phê</p>
+                    <p class="text-sm text-gray-500 mt-2">Số lượng quán cà phê đang hoạt động trên toàn quốc, đa dạng mô hình.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trends Section with Chart -->
+    <section id="xu-huong" class="py-24 bg-coffee-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <span class="text-coffee-600 font-semibold tracking-wider uppercase text-sm mb-2 block">Dịch Chuyển Thói Quen</span>
+                    <h2 class="text-4xl font-serif font-bold text-coffee-900 mb-6">Từ Truyền Thống Đến Trải Nghiệm</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Thị trường đang chứng kiến sự chuyển dịch mạnh mẽ. Người tiêu dùng Việt Nam, đặc biệt là Gen Z và Millennials, không chỉ xem cà phê là thức uống để tỉnh táo mà còn là một <strong class="text-coffee-800">trải nghiệm văn hóa và phong cách sống</strong>.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-coffee-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700"><strong>Cà phê Đặc sản (Specialty Coffee) lên ngôi:</strong> Nhu cầu tìm kiếm hương vị nguyên bản và câu chuyện hạt cà phê ngày càng tăng.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-coffee-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700"><strong>Không gian "Check-in":</strong> Thiết kế quán (Aesthetic) quyết định 40% lý do khách hàng trẻ lựa chọn.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-coffee-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700"><strong>Tiện lợi lên ngôi:</strong> Cà phê mang đi (Takeaway) và giao hàng qua ứng dụng chiếm tỷ trọng lớn.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="fade-in bg-white p-6 rounded-2xl shadow-lg border border-coffee-100">
+                    <h3 class="text-center font-bold text-coffee-800 mb-4">Tỷ lệ ưa chuộng các loại thức uống (2025)</h3>
+                    <canvas id="coffeeChart" width="400" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Segments -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-serif font-bold text-coffee-900 mb-4">Chân Dung Khách Hàng</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Hiểu rõ đối tượng mục tiêu là chìa khóa để chinh phục thị trường đa dạng này.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-coffee-50 rounded-2xl p-8 fade-in border border-transparent hover:border-coffee-200 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-coffee-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-briefcase text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-coffee-900 mb-3">Dân Văn Phòng</h3>
+                    <p class="text-gray-600 text-sm mb-4">Tìm kiếm sự tỉnh táo, không gian họp mặt đối tác hoặc làm việc yên tĩnh.</p>
+                    <div class="text-sm font-semibold text-coffee-700">Ưa chuộng: Cà phê đen, Sữa đá truyền thống.</div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-coffee-50 rounded-2xl p-8 fade-in delay-100 border border-transparent hover:border-coffee-200 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-coffee-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-camera-retro text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-coffee-900 mb-3">Gen Z & Học sinh</h3>
+                    <p class="text-gray-600 text-sm mb-4">Tìm kiếm không gian đẹp để "sống ảo", trò chuyện bạn bè, đồ uống trend.</p>
+                    <div class="text-sm font-semibold text-coffee-700">Ưa chuộng: Trà sữa, Cold Brew mix, Trà trái cây.</div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-coffee-50 rounded-2xl p-8 fade-in delay-200 border border-transparent hover:border-coffee-200 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-coffee-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-leaf text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-coffee-900 mb-3">Coffee Enthusiasts</h3>
+                    <p class="text-gray-600 text-sm mb-4">Sành cà phê, quan tâm đến nguồn gốc hạt, phương pháp pha chế (Pour over).</p>
+                    <div class="text-sm font-semibold text-coffee-700">Ưa chuộng: Specialty Coffee, Arabica Fine Robusta.</div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-coffee-50 rounded-2xl p-8 fade-in delay-300 border border-transparent hover:border-coffee-200 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-coffee-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-motorcycle text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-coffee-900 mb-3">Khách Hàng On-the-go</h3>
+                    <p class="text-gray-600 text-sm mb-4">Bận rộn, ưu tiên tốc độ, sự tiện lợi và giá cả hợp lý (Takeaway).</p>
+                    <div class="text-sm font-semibold text-coffee-700">Ưa chuộng: Cà phê pha máy, Cà phê chai pha sẵn.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="bao-cao" class="py-20 relative bg-coffee-900">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#d2bab0 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+            <h2 class="text-4xl font-serif font-bold text-white mb-6">Sẵn sàng để khai phá thị trường?</h2>
+            <p class="text-coffee-200 mb-10 text-lg">
+                Tải ngay báo cáo phân tích toàn diện dày 50 trang của chúng tôi. Bao gồm dữ liệu thị trường chi tiết, phân tích đối thủ cạnh tranh và dự báo xu hướng đến năm 2030.
+            </p>
+            
+            <form id="downloadForm" class="max-w-md mx-auto bg-white p-6 rounded-2xl shadow-2xl relative">
+                <div class="mb-4 text-left">
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Họ và Tên</label>
+                    <input type="text" id="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-coffee-500 focus:border-coffee-500 outline-none transition-all" placeholder="Nhập tên của bạn">
+                </div>
+                <div class="mb-6 text-left">
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email công việc</label>
+                    <input type="email" id="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-coffee-500 focus:border-coffee-500 outline-none transition-all" placeholder="name@company.com">
+                </div>
+                <button type="submit" class="w-full bg-coffee-600 hover:bg-coffee-700 text-white font-bold py-3 px-4 rounded-lg transition-colors flex justify-center items-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> Nhận Báo Cáo Miễn Phí
+                </button>
+                <p class="text-xs text-gray-400 mt-4 text-center">Bằng cách nhấp vào nút, bạn đồng ý với chính sách bảo mật của chúng tôi.</p>
+                
+                <!-- Thông báo thành công (ẩn mặc định) -->
+                <div id="successMessage" class="hidden absolute inset-0 bg-white/95 rounded-2xl flex-col items-center justify-center p-6 z-10 backdrop-blur-sm">
+                    <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-check text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Thành công!</h4>
+                    <p class="text-gray-600 text-center text-sm">Báo cáo đã được gửi đến email của bạn. Vui lòng kiểm tra hộp thư (cả mục Spam).</p>
+                    <button type="button" onclick="resetForm()" class="mt-6 text-coffee-600 font-medium hover:underline text-sm">Quay lại</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-coffee-950 text-coffee-300 py-12 border-t border-coffee-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#" class="font-serif text-2xl font-bold text-white flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-mug-hot text-coffee-500"></i>
+                        VietCafe Insights
+                    </a>
+                    <p class="text-sm max-w-sm mb-6 leading-relaxed">
+                        Đơn vị nghiên cứu và tư vấn hàng đầu về thị trường F&B tại Việt Nam. Chúng tôi cung cấp dữ liệu thực tế giúp doanh nghiệp đưa ra quyết định chính xác.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-coffee-400 hover:text-white transition-colors"><i class="fa-brands fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-coffee-400 hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                        <a href="#" class="text-coffee-400 hover:text-white transition-colors"><i class="fa-brands fa-twitter text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 uppercase text-sm tracking-wider">Liên Kết</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#tong-quan" class="hover:text-white transition-colors">Tổng Quan Thị Trường</a></li>
+                        <li><a href="#xu-huong" class="hover:text-white transition-colors">Xu Hướng Tiêu Dùng</a></li>
+                        <li><a href="#tiem-nang" class="hover:text-white transition-colors">Phân Khúc Khách Hàng</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Dịch Vụ Tư Vấn</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 uppercase text-sm tracking-wider">Liên Hệ</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-location-dot mt-1 text-coffee-600"></i>
+                            <span>Tòa nhà Bitexco, Q.1, TP.HCM, Việt Nam</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-envelope text-coffee-600"></i>
+                            <span>hello@vietcafeinsights.vn</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-coffee-600"></i>
+                            <span>+84 28 3888 9999</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-coffee-800 mt-12 pt-8 text-sm text-center flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 VietCafe Insights. All rights reserved.</p>
+                <div class="space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Chính sách bảo mật</a>
+                    <a href="#" class="hover:text-white transition-colors">Điều khoản dịch vụ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. Hiệu ứng Navbar khi cuộn trang ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-1');
+                navbar.classList.remove('py-0');
+            } else {
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-1');
+            }
+        });
+
+        // --- 2. Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Ẩn menu mobile khi click vào link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- 3. Hiệu ứng Fade-in khi cuộn trang (Intersection Observer) ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Chỉ chạy 1 lần
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // --- 4. Vẽ biểu đồ với Chart.js ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const ctx = document.getElementById('coffeeChart').getContext('2d');
+            
+            // Cấu hình màu gradient cho biểu đồ
+            const gradient1 = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient1.addColorStop(0, 'rgba(163, 124, 104, 0.8)'); // coffee-500
+            gradient1.addColorStop(1, 'rgba(163, 124, 104, 0.2)');
+
+            const gradient2 = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient2.addColorStop(0, 'rgba(210, 186, 176, 0.8)'); // coffee-400
+            gradient2.addColorStop(1, 'rgba(210, 186, 176, 0.2)');
+
+            new Chart(ctx, {
+                type: 'doughnut', // Chuyển sang dạng doughnut cho đẹp mắt hơn
+                data: {
+                    labels: ['Cà phê truyền thống', 'Cà phê pha máy/Takeaway', 'Trà & Trà sữa', 'Cà phê Đặc sản (Specialty)'],
+                    datasets: [{
+                        data: [45, 25, 20, 10],
+                        backgroundColor: [
+                            '#5c4132', // coffee-700
+                            '#a37c68', // coffee-500
+                            '#d2bab0', // coffee-400
+                            '#eaddd7'  // coffee-200
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff',
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Inter', sans-serif"
+                                },
+                                padding: 20,
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' + context.parsed + '%';
+                                }
+                            }
+                        }
+                    },
+                    cutout: '65%' // Làm rỗng ở giữa
+                }
+            });
+        });
+
+        // --- 5. Xử lý Form Submit giả lập ---
+        const form = document.getElementById('downloadForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // Ngăn form reload trang
+            
+            // Giả lập gọi API (delay 800ms)
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang xử lý...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                successMessage.classList.remove('hidden');
+                successMessage.classList.add('flex');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                form.reset();
+            }, 800);
+        });
+
+        function resetForm() {
+            successMessage.classList.add('hidden');
+            successMessage.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
